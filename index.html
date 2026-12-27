@@ -92,11 +92,36 @@ header .hero{width:100%;margin:0 auto;max-width:900px;padding-top:0;padding-bott
 header h1{font-size:clamp(2.3rem,4.2vw,3.8rem)}
 header h1,header p{text-shadow:0 2px 10px #000}
 @media (max-width:700px){header.dark{background-size:100% 100%,auto 62%}}
+/* Udti pattiyan, chamak aur 3D packets */
+header.dark{position:relative;overflow:hidden}
+.fx{position:absolute;top:-30px;pointer-events:none;opacity:0}
+.leaf{width:18px;height:11px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#b7e05a,#3f7d20)}
+.spark{width:6px;height:6px;border-radius:50%;background:#ffd66b;box-shadow:0 0 10px 3px #ffc44d99}
+@media (prefers-reduced-motion:no-preference){
+.fx{animation:fall linear infinite}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%,85%{opacity:.9}100%{opacity:0;transform:translate(90px,100vh) rotate(540deg)}}
+#menuList .pic img{animation:turn 5s ease-in-out infinite}
+@keyframes turn{0%,100%{transform:perspective(400px) rotateY(-18deg)}50%{transform:perspective(400px) rotateY(18deg)}}
+}
+/* Light / dark mode */
+main a{color:#8a4b00}
+.mode{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:20;width:46px;height:46px;border-radius:50%;border:2px solid var(--amber);background:var(--coal);font-size:22px;cursor:pointer}
+html.night{color-scheme:dark}
+html.night body{background:#120c09;color:#f3e7d3}
+html.night .sub{color:#bfa98f}
+html.night .order{background:#241914}
+html.night .item{border-color:#3d2c22}
+html.night input,html.night textarea{background:#1a120e;color:#f3e7d3;border-color:#5a4434}
+html.night main a{color:#ffbe5c}
+/* Portfolio jaisi tairti dots */
+#dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
 </style>
 </head>
 <body>
+<button class="mode" id="mode" type="button">🌙</button>
 
 <header class="dark">
+  <canvas id="dots" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <!-- PHOTO SWAP: apni photo ke liye chai.svg ki jagah chai.jpg likhein -->
     
@@ -247,6 +272,58 @@ if("IntersectionObserver" in window){
   }));
   document.querySelectorAll("main .wrap").forEach(el => { el.classList.add("reveal"); io.observe(el); });
 }
+
+// Hero mein pattiyan aur chamak
+for(let n = 0; n < 24; n++){
+  const e = document.createElement("i");
+  e.className = "fx " + (n % 2 ? "leaf" : "spark");
+  e.setAttribute("aria-hidden", "true");
+  e.style.left = Math.random()*100 + "%";
+  e.style.animationDuration = 6 + Math.random()*7 + "s";
+  e.style.animationDelay = -Math.random()*12 + "s";
+  document.querySelector("header.dark").appendChild(e);
+}
+
+// Light / dark mode (pasand yaad rehti hai)
+function setMode(night){
+  document.documentElement.classList.toggle("night", night);
+  $("mode").textContent = night ? "☀️" : "🌙";
+  $("mode").setAttribute("aria-label", night ? "Light mode" : "Dark mode");
+}
+let saved = null;
+try{ saved = localStorage.getItem("mode"); }catch(e){}
+setMode(saved ? saved === "night" : matchMedia("(prefers-color-scheme: dark)").matches);
+$("mode").onclick = () => {
+  const night = !document.documentElement.classList.contains("night");
+  setMode(night);
+  try{ localStorage.setItem("mode", night ? "night" : "light"); }catch(e){}
+};
+
+// Background dots
+(() => {
+  const c = $("dots"), x = c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dots = [];
+  function size(){
+    c.width = c.parentElement.clientWidth; c.height = c.parentElement.clientHeight;
+    dots = Array.from({length: innerWidth < 700 ? 30 : 70}, () => ({
+      x: Math.random()*c.width, y: Math.random()*c.height, r: 1.5 + Math.random()*2,
+      dx: (Math.random()-.5)*.35, dy: (Math.random()-.5)*.35
+    }));
+  }
+  function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    x.fillStyle = "#c8622d";
+    for(const d of dots){
+      d.x = (d.x + d.dx + c.width) % c.width;
+      d.y = (d.y + d.dy + c.height) % c.height;
+      x.beginPath(); x.arc(d.x, d.y, d.r, 0, 7); x.fill();
+    }
+    if(!still) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", () => { size(); if(still) draw(); });
+  size(); draw();
+})();
 </script>
 </body>
 </html>
