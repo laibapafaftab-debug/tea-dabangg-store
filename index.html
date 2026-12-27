@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tea Dabangg | Chai Patti, Chichawatni</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Tea Dabangg chai patti, 900g, 430g and 170g packs. Order on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#1d1410;--brew:#2e211a;--cream:#f6ead3;--milk:#fffaf0;--amber:#e9a23b;--ink:#2a1b12;--muted:#7a6353}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{font:400 17px/1.5 Mukta,system-ui,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Yatra One",Georgia,serif;font-weight:400;line-height:1.15}
+h2{font-size:1.9rem;margin-bottom:6px}
+.wrap{max-width:680px;margin:auto;padding:36px 18px}
+.dark{background:var(--coal);color:var(--cream)}
+.sub{color:var(--muted);margin-bottom:18px}.dark .sub{color:#cdb9a0}
+.hero{text-align:center;padding-top:calc(36px + env(safe-area-inset-top))}
+.hero h1{font-size:clamp(2.8rem,13vw,4.6rem);color:var(--amber)}
+.hero svg{width:130px;height:150px;margin-bottom:8px}
+.hero p{margin:10px 0 22px;font-size:1.15rem}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--amber);font:800 1rem Mukta,sans-serif;text-decoration:none;color:inherit;background:none;cursor:pointer}
+.btn.solid{background:var(--amber);color:var(--coal)}
+.deal{background:var(--brew);color:var(--cream);border:2px dashed var(--amber);border-radius:14px;padding:16px;margin-top:12px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;min-height:46px;border:0;border-radius:99px;background:#ead9bb;font:800 1rem Mukta,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--coal);color:var(--amber)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #d9c4a0}
+.deal .item{border:0;padding:0}
+.pic{width:54px;height:54px;border-radius:12px;background:#ead9bb;display:grid;place-items:center;font-size:28px;flex:none;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}.info b{display:block;line-height:1.3}.info small{display:block;opacity:.75;line-height:1.35}
+.info span{font-weight:800}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:44px;height:44px;border-radius:10px;border:0;background:var(--amber);color:var(--coal);font-size:1.4rem;font-weight:800;cursor:pointer}
+.qty output{min-width:20px;text-align:center;font-weight:800}
+.order{background:var(--milk);border-radius:14px;padding:18px;margin-top:18px}
+.order ul{list-style:none;margin:8px 0}.order li{display:flex;justify-content:space-between;gap:10px}
+label{display:block;font-weight:600;margin-top:10px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #c9b08a;border-radius:10px;background:#fff;color:var(--ink);margin-top:4px}
+ol{padding-left:22px}ol li{margin-bottom:8px}
+footer{text-align:center;font-size:.9rem;opacity:.8;margin-top:28px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--coal);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .btn{width:100%;max-width:650px;margin:auto;display:flex;background:#25d366;border-color:#25d366;color:#08240f}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+/* ===== ANIMATIONS (delete this block to turn them off) ===== */
+@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 2.6s ease-in-out infinite}
+.steam+.steam{animation-delay:1.3s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
+.hero>*{animation:up .7s ease both}
+.hero h1{animation-delay:.15s}.hero p{animation-delay:.3s}.hero .btns{animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.show{opacity:1;transform:none}
+#menuList.swap .item{animation:up .35s ease both}
+#menuList.swap .item:nth-child(2){animation-delay:.06s}
+#menuList.swap .item:nth-child(3){animation-delay:.12s}
+#menuList.swap .item:nth-child(4){animation-delay:.18s}
+#menuList.swap .item:nth-child(5){animation-delay:.24s}
+.btn,.qty button,.tabs button{transition:transform .12s,background .2s,color .2s}
+.btn:active,.qty button:active,.tabs button:active{transform:scale(.92)}
+.bar .btn.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.05)}}
+}
+/* Laptop/desktop: order button bottom-right corner mein */
+@media (min-width:700px){
+.bar{left:auto;right:24px;bottom:24px;background:none;padding:0}
+.bar .btn{width:auto;box-shadow:0 6px 18px #0006}
+}
+/* Extra animations */
+@media (prefers-reduced-motion:no-preference){
+.hero img{animation:up .7s ease both,float 3.5s ease-in-out .7s infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.bar .btn:not(.pop){animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px #25d36644}}
+.deal{transition:transform .25s,box-shadow .25s}
+.deal:hover{transform:translateY(-5px);box-shadow:0 10px 22px #0004}
+.pic{transition:transform .25s}
+.item:hover .pic{transform:scale(1.15) rotate(-6deg)}
+}
+/* Chai patti pack photos */
+.pic:has(img[src^="patti-"]){width:76px;height:136px;background:#fff}
+.pic img[src^="patti-"]{object-fit:contain}
+</style>
+</head>
+<body>
+
+<header class="dark">
+  <div class="wrap hero">
+    <!-- PHOTO SWAP: apni photo ke liye chai.svg ki jagah chai.jpg likhein -->
+    <img src="patti-all.jpg" alt="Tea Dabangg chai patti packs" style="width:100%;border-radius:14px">
+    <h1>Dabangg Tea Company</h1>
+    <p>Strong chai patti in three pack sizes.</p>
+    <div class="btns">
+      <a class="btn solid" href="#menu">View Packs</a>
+      <a class="btn" href="https://wa.me/923039005352?text=Assalam-o-Alaikum!%20I%20want%20to%20order.">WhatsApp Order</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="menu">
+  <h2>Chai patti packs</h2>
+  <p class="sub">Tap + to add to your order.</p>
+  <div id="menuList"></div>
+
+  <div class="order" id="order">
+    <h2>Your order</h2>
+    <ul id="lines"></ul>
+    <b id="total" aria-live="polite"></b>
+    <label>Your name<input id="name" autocomplete="name"></label>
+    <label>Note<textarea id="note" rows="2" placeholder="Your area or any message"></textarea></label>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>How to order</h2>
+    <ol>
+      <li>Add items with the + button.</li>
+      <li>Enter your name.</li>
+      <li>Tap the green button, then press send in WhatsApp.</li>
+      <li>Wait for our reply to confirm your order and total.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap" id="visit">
+  <h2>Visit us</h2>
+  <p><b>Location:</b> Near Chichawatni Railway Station, Chichawatni.</p>
+  <p><b>Directions:</b> Coming by train? Step out of the station and ask for Dabangg Tea Company. <!-- EDIT: add a landmark, e.g. "Opposite the main gate" --></p>
+  <p><b>Hours:</b> To be confirmed. Message us before visiting. <!-- EDIT: opening hours --></p>
+  <p><b>WhatsApp:</b> <a href="https://wa.me/923039005352">+92 303 9005352</a></p>
+  <p><b>Email:</b> <a href="mailto:shahidiqbal7417@gmail.com">shahidiqbal7417@gmail.com</a></p>
+  <div class="btns" style="margin-top:18px;justify-content:flex-start">
+    <!-- EDIT: replace with your exact Google Maps pin link -->
+    <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=Dabangg+Tea+Company+Chichawatni+Railway+Station">Open in Maps</a>
+    <button class="btn" id="share">Share page</button>
+  </div>
+  <p class="sub" style="margin-top:12px">Tip: once this page is online, turn its link into a QR code and print it for your packs and shop counter.</p>
+  <footer>© 2026 Dabangg Tea Company, Chichawatni</footer>
+</section>
+</main>
+
+<div class="bar"><a class="btn" id="send" href="https://wa.me/923039005352">Order on WhatsApp</a></div>
+
+<script>
+/* ===== EDIT YOUR MENU HERE =====
+   n = name, p = price in PKR (sample prices), d = description, i = emoji icon
+   PHOTO SWAP: add  img:"photos/karak.jpg"  to any item */
+const PHONE = "923039005352";
+const MENU = [
+  {n:"Patti 900g", img:"patti-900.jpg", p:1600, d:"Net weight 900 gram"},
+  {n:"Patti 430g", img:"patti-430.jpg", p:850, d:"Net weight 430 gram"},
+  {n:"Patti 170g", img:"patti-170.jpg", p:420, d:"Net weight 170 gram"}
+];
+
+const $ = id => document.getElementById(id);
+const all = MENU;
+const cart = {};
+
+function row(it){
+  const k = all.indexOf(it);
+  return `<div class="item">
+    <div class="pic">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : it.i}</div>
+    <div class="info"><b>${it.n}</b><small>${it.d}</small><span>Rs ${it.p}</span></div>
+    <div class="qty">
+      ${cart[k] ? `<button data-k="${k}" data-c="-1" aria-label="Remove one ${it.n}">−</button><output>${cart[k]}</output>` : ""}
+      <button data-k="${k}" data-c="1" aria-label="Add ${it.n}">+</button>
+    </div></div>`;
+}
+
+function render(){
+  $("menuList").innerHTML = MENU.map(row).join("");
+  let total = 0, count = 0;
+  const lines = Object.entries(cart).map(([k,q]) => {
+    const it = all[k]; total += it.p*q; count += q;
+    return `<li><span>${q} × ${it.n}</span><span>Rs ${it.p*q}</span></li>`;
+  });
+  $("lines").innerHTML = lines.join("") || "<li>Nothing added yet. Tap + on any item.</li>";
+  $("total").textContent = count ? `Total: Rs ${total}` : "";
+  $("send").textContent = count ? `Send order on WhatsApp (${count}), Rs ${total}` : "Order on WhatsApp";
+  link();
+}
+
+function link(){
+  const items = Object.entries(cart).map(([k,q]) => `• ${q} x ${all[k].n} (Rs ${all[k].p*q})`);
+  const total = Object.entries(cart).reduce((s,[k,q]) => s + all[k].p*q, 0);
+  let msg = "Assalam-o-Alaikum Dabangg Tea Company! I want to order.";
+  if(items.length){
+    msg += `\n\n${items.join("\n")}\n\nTotal: Rs ${total}`;
+    if($("name").value.trim()) msg += `\nName: ${$("name").value.trim()}`;
+    if($("note").value.trim()) msg += `\nNote: ${$("note").value.trim()}`;
+  }
+  $("send").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  if(b.dataset.k){
+    const k = b.dataset.k;
+    cart[k] = (cart[k]||0) + Number(b.dataset.c);
+    if(cart[k] <= 0) delete cart[k];
+    render();
+    const s = $("send"); s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
+  }
+});
+["name","note"].forEach(id => $(id).addEventListener("input", link));
+
+$("share").onclick = async () => {
+  const b = $("share");
+  try{
+    if(navigator.share) await navigator.share({title:document.title, url:location.href});
+    else { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
+  }catch(e){ if(e.name !== "AbortError") b.textContent = "Copy the address bar link"; }
+};
+render();
+
+// Packs ek ek kar ke aate hain jab nazar aayein
+if("IntersectionObserver" in window){
+  const packs = new IntersectionObserver(x => {
+    if(x[0].isIntersecting){
+      $("menuList").classList.add("swap"); packs.disconnect();
+      setTimeout(() => $("menuList").classList.remove("swap"), 900);
+    }
+  });
+  packs.observe($("menuList"));
+}
+
+// Sections fade in while scrolling
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if(x.isIntersecting){ x.target.classList.add("show"); io.unobserve(x.target); }
+  }));
+  document.querySelectorAll("main .wrap").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+}
+</script>
+</body>
+</html>
